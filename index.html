@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pro Typing Test</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    font-family:Arial;
+    background:linear-gradient(135deg,#141e30,#243b55);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+.app{
+    width:95%;
+    max-width:950px;
+    background:#111;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 0 25px rgba(0,0,0,0.8);
+}
+
+h1{text-align:center;margin-bottom:10px;}
+
+.controls{
+    display:flex;
+    gap:10px;
+    margin-bottom:10px;
+}
+
+select,button{
+    padding:8px;
+    border-radius:8px;
+    border:none;
+    font-size:14px;
+}
+
+.stats{
+    display:flex;
+    justify-content:space-between;
+    margin:10px 0;
+}
+
+#text{
+    background:#222;
+    padding:15px;
+    border-radius:10px;
+    font-size:18px;
+    min-height:90px;
+}
+
+.correct{color:#00ff90;}
+.wrong{color:#ff4d4d;}
+
+textarea{
+    width:100%;
+    height:120px;
+    margin-top:10px;
+    font-size:16px;
+    padding:10px;
+    border-radius:10px;
+    border:none;
+}
+
+.mainBtn{
+    margin-top:10px;
+    width:100%;
+    padding:12px;
+    font-size:18px;
+    background:#00c6ff;
+    border:none;
+    border-radius:10px;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+<h1>🔥 Pro Typing Speed Test</h1>
+
+<div class="controls">
+<select id="timeSelect">
+<option value="30">30 sec</option>
+<option value="60" selected>60 sec</option>
+<option value="120">120 sec</option>
+</select>
+
+<select id="level">
+<option value="easy">Easy</option>
+<option value="medium">Medium</option>
+<option value="hard">Hard</option>
+</select>
+
+<button onclick="toggleSound()">🔊 Sound</button>
+</div>
+
+<div class="stats">
+<div>⏱ <span id="time">60</span>s</div>
+<div>⚡ WPM: <span id="wpm">0</span></div>
+<div>🎯 Accuracy: <span id="accuracy">0</span>%</div>
+<div>🏆 Best: <span id="best">0</span> WPM</div>
+</div>
+
+<div id="text"></div>
+
+<textarea id="input" placeholder="Start typing..." disabled></textarea>
+
+<button class="mainBtn" onclick="startTest()">Start / Restart</button>
+</div>
+
+<script>
+const easy = [
+ "Typing is fun and useful",
+ "Practice daily to improve",
+ "Learning computer skills helps"
+];
+const medium = [
+ "Technology is changing the world rapidly",
+ "Typing speed improves with regular practice"
+];
+const hard = [
+ "Consistency and discipline are the keys to long term success",
+ "Programming skills create powerful future opportunities"
+];
+
+let time, timer, started=false;
+let correctTotal=0, typedTotal=0;
+let soundOn=true;
+
+const input=document.getElementById("input");
+const textDiv=document.getElementById("text");
+const keySound=new Audio("https://www.soundjay.com/button/sounds/button-16.mp3");
+
+document.getElementById("best").innerText =
+localStorage.getItem("bestWPM") || 0;
+
+function toggleSound(){
+    soundOn=!soundOn;
+}
+
+function getParagraph(){
+    let lvl=document.getElementById("level").value;
+    let arr = lvl==="easy"?easy:lvl==="medium"?medium:hard;
+    return arr[Math.floor(Math.random()*arr.length)];
+}
+
+function startTest(){
+    clearInterval(timer);
+    started=false;
+    correctTotal=0;
+    typedTotal=0;
+
+    time=parseInt(document.getElementById("timeSelect").value);
+    document.getElementById("time").innerText=time;
+    document.getElementById("wpm").innerText=0;
+    document.getElementById("accuracy").innerText=0;
+
+    loadLine();
+    input.value="";
+    input.disabled=false;
+    input.focus();
+}
+
+function loadLine(){
+    textDiv.innerText=getParagraph();
+    input.value="";
+}
+
+input.addEventListener("keydown",e=>{
+    if(e.key==="Enter")e.preventDefault();
+    if(soundOn) keySound.play();
+});
+
+input.addEventListener("input",()=>{
+    if(!started){
+        started=true;
+        timer=setInterval(()=>{
+            time--;
+            document.getElementById("time").innerText=time;
+            if(time===0) finishTest();
+        },1000);
+    }
+
+    const original=textDiv.innerText;
+    const typed=input.value;
+    let out="";
+    let correctLine=0;
+
+    for(let i=0;i<original.length;i++){
+        if(typed[i]==null) out+=original[i];
+        else if(typed[i]===original[i]){
+            out+=`<span class="correct">${original[i]}</span>`;
+            correctLine++;
+        }else{
+            out+=`<span class="wrong">${original[i]}</span>`;
+        }
+    }
+
+    textDiv.innerHTML=out;
+
+    typedTotal+=typed.length;
+    correctTotal+=correctLine;
+
+    let minutes=(document.getElementById("timeSelect").value-time)/60;
+    let wpm=minutes>0?Math.round((typed.split(" ").length)/minutes):0;
+    document.getElementById("wpm").innerText=wpm;
+
+    let acc=Math.round((correctTotal/typedTotal)*100)||0;
+    document.getElementById("accuracy").innerText=acc;
+
+    if(typed.length===original.length){
+        setTimeout(loadLine,400);
+    }
+});
+
+function finishTest(){
+    clearInterval(timer);
+    input.disabled=true;
+    let finalWPM=document.getElementById("wpm").innerText;
+    let best=localStorage.getItem("bestWPM")||0;
+    if(finalWPM>best){
+        localStorage.setItem("bestWPM",finalWPM);
+        document.getElementById("best").innerText=finalWPM;
+    }
+    alert("✅ Test Completed!");
+}
+</script>
+
+</body>
+</html>

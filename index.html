@@ -4,6 +4,16 @@
 <meta charset="UTF-8">
 <title>Pro Typing Test</title>
 
+<!-- ✅ Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1N5XVNJVT7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-1N5XVNJVT7');
+</script>
+<!-- ✅ Google Analytics End -->
+
 <style>
 body{
     margin:0;
@@ -141,9 +151,7 @@ const keySound=new Audio("https://www.soundjay.com/button/sounds/button-16.mp3")
 document.getElementById("best").innerText =
 localStorage.getItem("bestWPM") || 0;
 
-function toggleSound(){
-    soundOn=!soundOn;
-}
+function toggleSound(){ soundOn=!soundOn; }
 
 function getParagraph(){
     let lvl=document.getElementById("level").value;
@@ -235,3 +243,4 @@ function finishTest(){
 
 </body>
 </html>
+

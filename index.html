@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pro Typing Test</title>
 
 <!-- ✅ Google Analytics -->
@@ -15,10 +16,28 @@
 <!-- ✅ Google Analytics End -->
 
 <style>
+*{box-sizing:border-box;}
+
+@keyframes appEnter{
+    from{opacity:0;transform:translateY(16px) scale(.985);}
+    to{opacity:1;transform:translateY(0) scale(1);}
+}
+@keyframes correctPop{
+    0%{transform:scale(1);}
+    45%{transform:scale(1.16);}
+    100%{transform:scale(1);}
+}
+@keyframes wrongShake{
+    0%,100%{transform:translateX(0);}
+    30%{transform:translateX(-3px);}
+    70%{transform:translateX(3px);}
+}
+
 body{
     margin:0;
-    height:100vh;
-    font-family:Arial;
+    min-height:100vh;
+    padding:16px;
+    font-family:Arial,sans-serif;
     background:linear-gradient(135deg,#141e30,#243b55);
     display:flex;
     justify-content:center;
@@ -33,6 +52,7 @@ body{
     padding:25px;
     border-radius:15px;
     box-shadow:0 0 25px rgba(0,0,0,0.8);
+    animation:appEnter .65s cubic-bezier(.2,.75,.3,1) both;
 }
 
 h1{text-align:center;margin-bottom:10px;}
@@ -50,11 +70,31 @@ select,button{
     font-size:14px;
 }
 
+button{cursor:pointer;transition:transform .16s ease,filter .16s ease,box-shadow .16s ease;}
+button:hover{filter:brightness(1.12);transform:translateY(-2px);}
+button:active{transform:translateY(0) scale(.97);}
+select{transition:box-shadow .18s ease;}
+
+.controls{flex-wrap:wrap;}
+
+.volumeControl{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:14px;
+}
+
+#volumeSlider{width:110px; accent-color:#00c6ff;}
+
 .stats{
     display:flex;
+    flex-wrap:wrap;
+    gap:10px 18px;
     justify-content:space-between;
     margin:10px 0;
 }
+
+.stats > div{white-space:nowrap;}
 
 #text{
     background:#222;
@@ -64,8 +104,8 @@ select,button{
     min-height:90px;
 }
 
-.correct{color:#00ff90;}
-.wrong{color:#ff4d4d;}
+.correct{color:#00ff90;animation:correctPop .22s ease-out;}
+.wrong{color:#ff4d4d;animation:wrongShake .2s ease-in-out;}
 
 textarea{
     width:100%;
@@ -87,13 +127,154 @@ textarea{
     border-radius:10px;
     font-weight:bold;
 }
+
+#text{white-space:pre-wrap; line-height:1.6;}
+textarea:focus,select:focus,button:focus-visible{outline:2px solid #00c6ff; outline-offset:2px;}
+
+@media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;}
+}
+
+@media(max-width:600px){
+    .app{padding:18px;}
+    .controls > *{flex:1;}
+    textarea{height:110px;}
+}
+
+/* Polished, professional interface */
+body{
+    padding:24px;
+    background:radial-gradient(ellipse at top,#203c66 0%,#101827 48%,#090e18 100%);
+}
+.app{
+    width:min(100%,1080px);
+    padding:clamp(22px,4vw,42px);
+    background:rgba(15,23,38,.94);
+    border:1px solid rgba(148,163,184,.18);
+    border-radius:24px;
+    box-shadow:0 24px 70px rgba(0,0,0,.45),inset 0 1px rgba(255,255,255,.04);
+}
+h1{
+    margin:0;
+    color:#f8fafc;
+    font-size:clamp(28px,5vw,38px);
+    letter-spacing:-1.2px;
+}
+.subtitle{
+    margin:9px 0 28px;
+    color:#94a3b8;
+    text-align:center;
+    font-size:15px;
+}
+.controls{
+    align-items:center;
+    gap:12px;
+    margin-bottom:22px;
+}
+select, .controls button, .volumeControl{
+    min-height:42px;
+    color:#e2e8f0;
+    background:#1b293d;
+    border:1px solid #33445c;
+    border-radius:10px;
+}
+select{padding:0 34px 0 12px;}
+.controls button{padding:0 14px;}
+select:focus,button:focus-visible,textarea:focus{
+    outline:2px solid #38bdf8;
+    outline-offset:2px;
+}
+.volumeControl{
+    padding:0 12px;
+    color:#cbd5e1;
+}
+#volumeSlider{accent-color:#38bdf8;}
+.progressTrack{
+    height:8px;
+    margin:0 0 18px;
+    overflow:hidden;
+    background:#1b293d;
+    border-radius:999px;
+}
+#progressBar{
+    width:0%;
+    height:100%;
+    background:linear-gradient(90deg,#38bdf8,#22d3ee);
+    border-radius:inherit;
+    transition:width .35s ease;
+}
+#resultPanel{
+    margin-top:18px;
+    padding:20px;
+    text-align:center;
+    background:#172337;
+    border:1px solid rgba(56,189,248,.35);
+    border-radius:14px;
+}
+#resultPanel[hidden]{display:none;}
+#resultPanel h2{margin:0 0 10px;color:#f8fafc;}
+#resultSummary{margin:0 0 16px;color:#cbd5e1;line-height:1.8;}
+.stats{
+    justify-content:initial;
+    gap:12px;
+    margin:0 0 18px;
+}
+.stats > div{
+    flex:1;
+    padding:13px 15px;
+    color:#9fb0c7;
+    background:#172337;
+    border:1px solid rgba(148,163,184,.12);
+    border-radius:12px;
+    font-size:14px;
+}
+.stats span{color:#f8fafc;font-weight:700;}
+#text{
+    min-height:132px;
+    padding:22px;
+    color:#dbe5f3;
+    background:#0c1421;
+    border:1px solid #29384d;
+    border-radius:14px;
+    font-size:20px;
+    line-height:1.8;
+}
+.correct{color:#4ade80;}
+.wrong{color:#fb7185;}
+textarea{
+    min-height:116px;
+    padding:16px;
+    color:#f1f5f9;
+    background:#111c2c;
+    border:1px solid #33445c;
+    line-height:1.6;
+    resize:vertical;
+}
+textarea::placeholder{color:#718096;}
+.mainBtn{
+    min-height:52px;
+    color:#07111f;
+    background:linear-gradient(135deg,#38bdf8,#22d3ee);
+    box-shadow:0 8px 22px rgba(34,211,238,.18);
+}
+.mainBtn:hover{filter:brightness(1.08);}
+@media(max-width:600px){
+    body{padding:14px;align-items:flex-start;}
+    .app{margin:12px 0;padding:22px 17px;border-radius:18px;}
+    .controls > *{flex:1 1 calc(50% - 8px);}
+    .volumeControl{justify-content:center;}
+    .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}
+    .stats > div{padding:12px 10px;white-space:normal;}
+    #text{min-height:120px;padding:17px;font-size:18px;}
+}
 </style>
 </head>
 
 <body>
 
 <div class="app">
-<h1>🔥 Pro Typing Speed Test</h1>
+<h1>Typing Speed Test</h1>
+<p class="subtitle">Build your speed. Sharpen your accuracy.</p>
 
 <div class="controls">
 <select id="timeSelect">
@@ -108,21 +289,35 @@ textarea{
 <option value="hard">Hard</option>
 </select>
 
-<button onclick="toggleSound()">🔊 Sound</button>
+<button id="soundButton" type="button" onclick="toggleSound()" aria-pressed="true">🔊 Sound: On</button>
+<label class="volumeControl" for="volumeSlider">
+    Volume: <span id="volumeValue">70%</span>
+    <input id="volumeSlider" type="range" min="0" max="100" value="70" aria-label="Typing sound volume">
+</label>
 </div>
 
 <div class="stats">
 <div>⏱ <span id="time">60</span>s</div>
 <div>⚡ WPM: <span id="wpm">0</span></div>
 <div>🎯 Accuracy: <span id="accuracy">0</span>%</div>
+<div>❌ Mistakes: <span id="mistakes">0</span></div>
 <div>🏆 Best: <span id="best">0</span> WPM</div>
 </div>
 
+<div class="progressTrack" role="progressbar" aria-label="Test progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div id="progressBar"></div>
+</div>
 <div id="text"></div>
 
 <textarea id="input" placeholder="Start typing..." disabled></textarea>
 
 <button class="mainBtn" onclick="startTest()">Start / Restart</button>
+
+<div id="resultPanel" hidden aria-live="polite">
+    <h2>Test complete!</h2>
+    <p id="resultSummary"></p>
+    <button type="button" onclick="startTest()">Try Again</button>
+</div>
 </div>
 
 <script>
@@ -140,107 +335,225 @@ const hard = [
  "Programming skills create powerful future opportunities"
 ];
 
-let time, timer, started=false;
-let correctTotal=0, typedTotal=0;
-let soundOn=true;
+let time, timer, lineTimeout, started=false;
+let testDuration=60, completedCorrect=0, completedTyped=0;
+let currentLine="", soundOn=true;
+let soundVolume=0.7;
+let audioContext;
 
 const input=document.getElementById("input");
 const textDiv=document.getElementById("text");
-const keySound=new Audio("https://www.soundjay.com/button/sounds/button-16.mp3");
+const volumeSlider=document.getElementById("volumeSlider");
+const volumeValue=document.getElementById("volumeValue");
 
-document.getElementById("best").innerText =
-localStorage.getItem("bestWPM") || 0;
+volumeSlider.addEventListener("input",()=>{
+    soundVolume=Number(volumeSlider.value)/100;
+    volumeValue.textContent=`${volumeSlider.value}%`;
+});
 
-function toggleSound(){ soundOn=!soundOn; }
+try{
+    document.getElementById("best").innerText=localStorage.getItem("bestWPM")||0;
+}catch(error){
+    document.getElementById("best").innerText=0;
+}
+
+function toggleSound(){
+    soundOn=!soundOn;
+    const button=document.getElementById("soundButton");
+    button.innerText=soundOn?"🔊 Sound: On":"🔇 Sound: Off";
+    button.setAttribute("aria-pressed",String(soundOn));
+}
 
 function getParagraph(){
-    let lvl=document.getElementById("level").value;
-    let arr = lvl==="easy"?easy:lvl==="medium"?medium:hard;
-    return arr[Math.floor(Math.random()*arr.length)];
+    const level=document.getElementById("level").value;
+    const lines=level==="easy"?easy:level==="medium"?medium:hard;
+    return lines[Math.floor(Math.random()*lines.length)];
+}
+
+function renderLine(typed=""){
+    const fragment=document.createDocumentFragment();
+    for(let i=0;i<currentLine.length;i++){
+        const character=currentLine[i];
+        if(typed[i]===undefined){
+            fragment.appendChild(document.createTextNode(character));
+        }else{
+            const span=document.createElement("span");
+            span.className=typed[i]===character?"correct":"wrong";
+            span.textContent=character;
+            fragment.appendChild(span);
+        }
+    }
+    textDiv.replaceChildren(fragment);
+}
+
+function loadLine(){
+    currentLine=getParagraph();
+    input.value="";
+    input.maxLength=currentLine.length;
+    renderLine();
+}
+
+function updateStats(){
+    const typed=input.value;
+    let currentCorrect=0;
+    for(let i=0;i<typed.length;i++){
+        if(typed[i]===currentLine[i]) currentCorrect++;
+    }
+
+    const correct=completedCorrect+currentCorrect;
+    const totalTyped=completedTyped+typed.length;
+    const mistakes=Math.max(0,totalTyped-correct);
+    const elapsedSeconds=testDuration-time;
+    const elapsedMinutes=elapsedSeconds/60;
+    const wpm=elapsedMinutes>0?Math.round((correct/5)/elapsedMinutes):0;
+    const accuracy=totalTyped>0?Math.round((correct/totalTyped)*100):0;
+
+    document.getElementById("wpm").innerText=wpm;
+    document.getElementById("accuracy").innerText=accuracy;
+    document.getElementById("mistakes").innerText=mistakes;
+
+    const progress=Math.min(100,Math.max(0,(elapsedSeconds/testDuration)*100));
+    document.getElementById("progressBar").style.width=`${progress}%`;
+    document.querySelector(".progressTrack").setAttribute("aria-valuenow",String(Math.round(progress)));
 }
 
 function startTest(){
     clearInterval(timer);
+    clearTimeout(lineTimeout);
     started=false;
-    correctTotal=0;
-    typedTotal=0;
+    completedCorrect=0;
+    completedTyped=0;
+    document.getElementById("resultPanel").hidden=true;
 
-    time=parseInt(document.getElementById("timeSelect").value);
+    testDuration=parseInt(document.getElementById("timeSelect").value,10);
+    time=testDuration;
     document.getElementById("time").innerText=time;
-    document.getElementById("wpm").innerText=0;
-    document.getElementById("accuracy").innerText=0;
 
     loadLine();
-    input.value="";
     input.disabled=false;
+    updateStats();
     input.focus();
 }
 
-function loadLine(){
-    textDiv.innerText=getParagraph();
-    input.value="";
+function playKeySound(){
+    const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+    if(!soundOn || soundVolume===0 || !AudioContextClass) return;
+
+    try{
+        audioContext=audioContext||new AudioContextClass();
+    }catch(error){
+        return;
+    }
+
+    const playClick=()=>{
+        if(!soundOn || soundVolume===0 || audioContext.state!=="running") return;
+
+        const now=audioContext.currentTime;
+        const volume=soundVolume;
+
+        // Layer a crisp key-down click with a rounded, low mechanical thock.
+        const buffer=audioContext.createBuffer(1,Math.floor(audioContext.sampleRate*0.045),audioContext.sampleRate);
+        const samples=buffer.getChannelData(0);
+        for(let i=0;i<samples.length;i++) samples[i]=Math.random()*2-1;
+
+        const noise=audioContext.createBufferSource();
+        const filter=audioContext.createBiquadFilter();
+        const clickGain=audioContext.createGain();
+        noise.buffer=buffer;
+        filter.type="bandpass";
+        filter.frequency.setValueAtTime(1700+Math.random()*700,now);
+        filter.Q.setValueAtTime(0.8,now);
+        clickGain.gain.setValueAtTime(volume*0.42,now);
+        clickGain.gain.exponentialRampToValueAtTime(0.001,now+0.028);
+        noise.connect(filter);
+        filter.connect(clickGain);
+        clickGain.connect(audioContext.destination);
+        noise.start(now);
+        noise.stop(now+0.03);
+
+        const thock=audioContext.createOscillator();
+        const thockGain=audioContext.createGain();
+        thock.type="sine";
+        thock.frequency.setValueAtTime(105+Math.random()*25,now);
+        thock.frequency.exponentialRampToValueAtTime(70,now+0.07);
+        thockGain.gain.setValueAtTime(volume*0.32,now);
+        thockGain.gain.exponentialRampToValueAtTime(0.001,now+0.075);
+        thock.connect(thockGain);
+        thockGain.connect(audioContext.destination);
+        thock.start(now);
+        thock.stop(now+0.08);
+    };
+
+    if(audioContext.state==="suspended"){
+        audioContext.resume().then(playClick).catch(()=>{});
+    }else{
+        playClick();
+    }
 }
 
-input.addEventListener("keydown",e=>{
-    if(e.key==="Enter")e.preventDefault();
-    if(soundOn) keySound.play();
+input.addEventListener("keydown",event=>{
+    if(event.key==="Enter") event.preventDefault();
+    if(soundOn && event.key.length===1) playKeySound();
 });
 
 input.addEventListener("input",()=>{
+    if(input.disabled) return;
     if(!started){
         started=true;
         timer=setInterval(()=>{
             time--;
             document.getElementById("time").innerText=time;
-            if(time===0) finishTest();
+            updateStats();
+            if(time<=0) finishTest();
         },1000);
     }
 
-    const original=textDiv.innerText;
     const typed=input.value;
-    let out="";
-    let correctLine=0;
+    renderLine(typed);
+    updateStats();
 
-    for(let i=0;i<original.length;i++){
-        if(typed[i]==null) out+=original[i];
-        else if(typed[i]===original[i]){
-            out+=`<span class="correct">${original[i]}</span>`;
-            correctLine++;
-        }else{
-            out+=`<span class="wrong">${original[i]}</span>`;
-        }
-    }
-
-    textDiv.innerHTML=out;
-
-    typedTotal+=typed.length;
-    correctTotal+=correctLine;
-
-    let minutes=(document.getElementById("timeSelect").value-time)/60;
-    let wpm=minutes>0?Math.round((typed.split(" ").length)/minutes):0;
-    document.getElementById("wpm").innerText=wpm;
-
-    let acc=Math.round((correctTotal/typedTotal)*100)||0;
-    document.getElementById("accuracy").innerText=acc;
-
-    if(typed.length===original.length){
-        setTimeout(loadLine,400);
+    if(typed.length===currentLine.length){
+        input.disabled=true;
+        lineTimeout=setTimeout(()=>{
+            let lineCorrect=0;
+            for(let i=0;i<currentLine.length;i++){
+                if(typed[i]===currentLine[i]) lineCorrect++;
+            }
+            completedCorrect+=lineCorrect;
+            completedTyped+=typed.length;
+            if(time<=0) return;
+            loadLine();
+            input.disabled=false;
+            input.focus();
+            updateStats();
+        },350);
     }
 });
 
 function finishTest(){
     clearInterval(timer);
+    clearTimeout(lineTimeout);
     input.disabled=true;
-    let finalWPM=document.getElementById("wpm").innerText;
-    let best=localStorage.getItem("bestWPM")||0;
-    if(finalWPM>best){
-        localStorage.setItem("bestWPM",finalWPM);
-        document.getElementById("best").innerText=finalWPM;
+    updateStats();
+
+    const finalWPM=Number(document.getElementById("wpm").innerText);
+    try{
+        const best=Number(localStorage.getItem("bestWPM"))||0;
+        if(finalWPM>best){
+            localStorage.setItem("bestWPM",String(finalWPM));
+            document.getElementById("best").innerText=finalWPM;
+        }
+    }catch(error){
+        // Keep the test usable if browser storage is unavailable.
     }
-    alert("✅ Test Completed!");
+
+    const mistakes=document.getElementById("mistakes").innerText;
+    const accuracy=document.getElementById("accuracy").innerText;
+    document.getElementById("resultSummary").innerHTML=
+        `⚡ Speed: <strong>${finalWPM} WPM</strong><br>🎯 Accuracy: <strong>${accuracy}%</strong><br>❌ Mistakes: <strong>${mistakes}</strong>`;
+    document.getElementById("resultPanel").hidden=false;
 }
 </script>
 
 </body>
 </html>
-
